@@ -115,10 +115,7 @@ namespace HunterAllen.AnimationSystem
 
         void SetTargetRotation()
         {
-            float angle = Mathf.Abs(Quaternion.Angle(_initialRotation, _targetRotation) * _lookAtAmount);
-            // float lerpAmount = 1f;
-            float lerpAmount = Mathf.Clamp01(1f - ((angle - _profile.MaxLookAtAngle) / (_profile.MaxLookAtAngle * 4f)));
-            _finalRotation = Quaternion.SlerpUnclamped(_worldInitialRotation, _targetRotation, _lookAtAmount * lerpAmount) * _offset;
+            _finalRotation = Quaternion.SlerpUnclamped(_worldInitialRotation, Quaternion.RotateTowards(_worldInitialRotation, _targetRotation, _profile.MaxLookAtAngle), _lookAtAmount) * _offset;
         }
 
         public void ProvidePoint(LookAtTarget target)

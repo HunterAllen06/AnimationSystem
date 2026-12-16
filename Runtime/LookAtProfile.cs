@@ -2,7 +2,8 @@ using UnityEngine;
 
 namespace HunterAllen.AnimationSystem
 {
-    [CreateAssetMenu(fileName = "LookAtProfile", menuName = "Animation/Look At Profile")]
+    [System.Serializable]
+    [CreateAssetMenu(fileName = "LookAtProfile", menuName = "Animation System/Look At Profile")]
     public class LookAtProfile : ScriptableObject
     {
         [Range(-1f, 1f)]
